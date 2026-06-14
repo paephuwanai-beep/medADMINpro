@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MED admin - ระบบช่วยบริหารยา IPD3</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22><path fill=%22%231e3a8a%22 d=%22M287 93.6l-68.5 68.5 131.4 131.4 68.5-68.5c28.1-28.1 28.1-73.7 0-101.8l-29.6-29.6c-28.1-28.1-73.7-28.1-101.8 0zM162.5 218.5L94 287c-28.1 28.1-28.1 73.7 0 101.8l29.6 29.6c28.1 28.1 73.7 28.1 101.8 0l68.5-68.5L162.5 218.5z%22/></svg>" type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f0f4f8; -webkit-tap-highlight-color: transparent; }
+        .main-section { display: none; }
+        .main-section.active { display: block; }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .header-style {
+            background-color: #1e3a8a;
+            background-image: linear-gradient(90deg, #1e3a8a 0%, #1e3a8a 40%, rgba(255, 255, 255, 0.2) 50%, #1e3a8a 60%, #1e3a8a 100%);
+            background-size: 250% 100%;
+            animation: shimmer 5s infinite linear;
+            transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
+        }
+        @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+        .menu-card { transition: transform 0.2s, box-shadow 0.2s; background: white; border-radius: 1rem; border: 1px solid #e5e7eb; cursor: pointer; }
+        .menu-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .section-card { background-color: white; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); }
+        .section-header { display: flex; align-items: center; gap: 0.5rem; font-size: 1.25rem; font-weight: 700; padding-bottom: 0.75rem; border-bottom: 1px solid #e5e7eb; margin-bottom: 1rem; }
+        
+        input, select { min-height: 48px; font-size: 16px !important; }
+        .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem); }
+        .gradient-text { background: linear-gradient(45deg, #4f46e5, #14b8a6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body class="text-gray-800 pb-20 md:pb-6">
+
+    <header class="header-style text-white shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto p-3 md:p-4 flex justify-between items-center max-w-7xl">
+            <div id="logo-btn" class="flex flex-col leading-tight cursor-pointer">
+                <div class="font-bold"><span class="text-xl sm:text-2xl">med</span><span class="text-xl sm:text-2xl font-extrabold tracking-wide text-blue-200">ADMIN</span></div>
+                <span class="text-[10px] md:text-xs font-light text-gray-300 uppercase">IPD3 KHONSAN HOSPITAL</span>
+            </div>
+            <div class="flex items-center gap-1">
+                <nav class="hidden md:flex space-x-2">
+                    <button data-nav="home" class="p-2 hover:bg-white/10 rounded-lg"><i class="fa-solid fa-house"></i></button>
+                    <button data-nav="guide" class="p-2 hover:bg-white/10 rounded-lg"><i class="fa-solid fa-book-medical"></i></button>
+                    <button data-nav="calculator" class="p-2 hover:bg-white/10 rounded-lg"><i class="fa-solid fa-calculator"></i></button>
+                    <button data-nav="ksmed" class="p-2 hover:bg-white/10 rounded-lg"><i class="fa-solid fa-child-reaching"></i></button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto p-3 md:p-4 max-w-7xl">
+        <main>
+            <section id="home-section" class="main-section active animate-fade-in">
+                <div class="text-center my-6 md:my-10">
+                    <h2 class="text-2xl md:text-3xl font-bold text-blue-700">ยินดีต้อนรับคุณพยาบาล</h2>
+                    <p class="text-sm text-gray-500 mt-1">ฐานข้อมูลยาและเครื่องมือคำนวณมาตรฐาน (Offline 100%)</p>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div data-nav="guide" class="menu-card p-6 text-center shadow-sm">
+                        <div class="bg-blue-50 text-blue-600 rounded-full h-14 w-14 mx-auto flex items-center justify-center mb-3"><i class="fa-solid fa-book-medical text-2xl"></i></div>
+                        <h3 class="font-bold text-gray-800">คู่มือบริหารยา</h3>
+                    </div>
+                    <div data-nav="calculator" class="menu-card p-6 text-center shadow-sm">
+                        <div class="bg-green-50 text-green-600 rounded-full h-14 w-14 mx-auto flex items-center justify-center mb-3"><i class="fa-solid fa-calculator text-2xl"></i></div>
+                        <h3 class="font-bold text-gray-800">คำนวณ mg/ml</h3>
+                    </div>
+                    <div data-nav="times" class="menu-card p-6 text-center shadow-sm">
+                        <div class="bg-purple-50 text-purple-600 rounded-full h-14 w-14 mx-auto flex items-center justify-center mb-3"><i class="fa-solid fa-clock text-2xl"></i></div>
+                        <h3 class="font-bold text-gray-800">Med Times</h3>
+                    </div>
+                    <div data-nav="ksmed" class="menu-card p-6 text-center shadow-sm">
+                        <div class="bg-indigo-50 text-indigo-600 rounded-full h-14 w-14 mx-auto flex items-center justify-center mb-3"><i class="fa-solid fa-child-reaching text-2xl"></i></div>
+                        <h3 class="font-bold text-gray-800">คำนวณยาเด็ก</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section id="guide-section" class="main-section animate-fade-in">
+                <div class="section-card p-6 mb-6">
+                    <h2 class="text-xl font-bold mb-4 text-blue-900"><i class="fa-solid fa-magnifying-glass mr-2"></i>ค้นหาคู่มือยาฉีด (Offline DB)</h2>
+                    <div class="flex gap-2">
+                        <input type="text" id="guide-input" list="guide-list" placeholder="พิมพ์ชื่อยา เช่น Cef, Dopamine, Lasix..." class="flex-grow p-4 border border-gray-200 outline-none rounded-xl focus:ring-2 focus:ring-blue-500">
+                        <datalist id="guide-list">
+                            <option value="Ceftriaxone"></option><option value="Cefotaxime"></option><option value="Meropenem"></option>
+                            <option value="Amikacin"></option><option value="Ampicillin"></option><option value="Furosemide (Lasix)"></option>
+                            <option value="Adrenaline"></option><option value="Dopamine"></option><option value="Omeprazole"></option>
+                            <option value="Dexamethasone"></option><option value="Hydrocortisone"></option><option value="Phenytoin"></option>
+                        </datalist>
+                        <button id="guide-search-btn" class="bg-blue-600 text-white px-6 rounded-xl font-bold">ดูข้อมูล</button>
+                    </div>
+                </div>
+                <div id="guide-result-container"></div>
+            </section>
+
+            <section id="calculator-section" class="main-section animate-fade-in">
+                <div class="section-card p-8 max-w-2xl mx-auto shadow-xl border-t-8 border-green-500">
+                    <h2 class="text-2xl font-bold mb-8 text-green-700 text-center">คำนวณปริมาณยาที่ต้องดูดขึ้นมา</h2>
+                    <div class="space-y-4">
+                        <input type="number" id="desired-dose" placeholder="1. Dose ที่ต้องการ (mg)" class="w-full p-4 bg-gray-50 border rounded-xl outline-none">
+                        <input type="number" id="available-dose" placeholder="2. ขนาดยาที่มีใน Vial (mg)" class="w-full p-4 bg-gray-50 border rounded-xl outline-none">
+                        <input type="number" id="available-volume" placeholder="3. ปริมาณน้ำที่ใช้ผสม (ml)" class="w-full p-4 bg-gray-50 border rounded-xl outline-none">
+                        <button id="calculate-btn" class="w-full bg-green-600 text-white py-4 rounded-xl font-black text-xl shadow-lg mt-4">คำนวณ</button>
+                        <div id="calculation-result" class="text-center mt-6"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="times-section" class="main-section animate-fade-in">
+                <div class="section-card p-8 max-w-3xl mx-auto">
+                    <h2 class="text-2xl font-bold mb-6 text-purple-700"><i class="fa-solid fa-calendar-check mr-2"></i>จัดตารางเวลาให้ยา</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <input type="number" id="duration-days" value="1" placeholder="จำนวนวัน" class="p-3 border rounded-xl font-bold">
+                        <select id="dose-schedule" class="p-3 border rounded-xl font-bold">
+                            <option value="6,12,18,0">ทุก 6 ชม. (6-12-18-24)</option>
+                            <option value="2,10,18">ทุก 8 ชม. (2-10-18)</option>
+                            <option value="6,14,22">ทุก 8 ชม. (6-14-22)</option>
+                            <option value="6,18">ทุก 12 ชม. (6-18)</option>
+                            <option value="q24h">ทุก 24 ชม.</option>
+                        </select>
+                    </div>
+                    <input type="datetime-local" id="start-datetime" class="w-full p-3 border rounded-xl mb-4 font-bold">
+                    <button id="calculate-times-btn" class="w-full bg-purple-600 text-white py-4 rounded-xl font-bold shadow-lg">สร้างตาราง</button>
+                    <div id="times-result" class="mt-8 space-y-4"></div>
+                </div>
+            </section>
+
+            <section id="ksmed-section" class="main-section animate-fade-in">
+                <div class="space-y-6">
+                    <header class="text-center py-4"><h1 class="text-4xl font-extrabold gradient-text">KSMED count</h1><p class="text-xs text-indigo-400 font-bold uppercase tracking-widest mt-1">Pediatric Standard v16</p></header>
+                    
+                    <div class="section-card p-6 border-t-[12px] border-indigo-600">
+                        <h2 class="text-lg font-bold text-indigo-900 mb-4 uppercase tracking-widest">ขั้นตอนที่ 1: ระบุน้ำหนักเด็กจริง (kg)</h2>
+                        <div class="flex items-center gap-4 max-w-md mx-auto">
+                            <input type="number" id="main-weight-input" step="0.1" placeholder="0.0" class="flex-grow p-5 text-5xl font-black text-center text-indigo-600 bg-indigo-50 border-none rounded-3xl outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button id="clear-all-btn" class="p-4 bg-red-50 text-red-500 rounded-2xl hover:bg-red-500 hover:text-white"><i class="fa-solid fa-rotate-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="section-card p-6">
+                        <h2 class="text-lg font-bold text-gray-700 mb-4 flex items-center gap-2"><i class="fa-solid fa-list-check text-indigo-500"></i> สรุปขนาดยาน้ำ (ml)</h2>
+                        <div id="summary-output" class="grid grid-cols-2 md:grid-cols-4 gap-2"></div>
+                    </div>
+
+                    <h3 class="font-black text-blue-900 ml-2 mt-8 mb-4 uppercase text-sm tracking-widest"><i class="fa-solid fa-flask mr-2 text-blue-500"></i> ยาน้ำพื้นฐาน 14 รายการ</h3>
+                    <div id="oral-drug-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                    <div class="section-card p-8 bg-indigo-50/50 border border-indigo-100 mt-8">
+                        <h2 class="text-lg font-bold text-indigo-800 mb-5 flex items-center gap-2"><i class="fa-solid fa-search"></i> ค้นหาขนาดยาเด็กเพิ่มเติม (Offline DB)</h2>
+                        <div class="flex flex-col md:flex-row gap-2">
+                            <input type="text" id="ksmed-search-input" list="kids-list" placeholder="พิมพ์ชื่อยาเด็ก เช่น Tamiflu, Amikacin..." class="flex-grow p-4 bg-white border border-indigo-100 rounded-2xl outline-none shadow-sm">
+                            <datalist id="kids-list">
+                                <option value="Oseltamivir (Tamiflu)"></option><option value="Amikacin (Pedi)"></option>
+                                <option value="Salbutamol (Ventolin)"></option><option value="Azithromycin"></option>
+                                <option value="Clindamycin (Pedi)"></option>
+                            </datalist>
+                            <button id="ksmed-search-btn" class="bg-indigo-600 text-white px-8 rounded-2xl font-bold">วิเคราะห์</button>
+                        </div>
+                        <div id="ksmed-result-container" class="mt-4"></div>
+                    </div>
+
+                    <h3 class="font-black text-cyan-900 ml-2 mt-8 mb-4 uppercase text-sm tracking-widest"><i class="fa-solid fa-syringe mr-2 text-cyan-500"></i> ยาฉีดพื้นฐาน 9 รายการ</h3>
+                    <div id="iv-drug-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                    <div class="section-card p-8 bg-rose-50/50 border border-rose-100 mt-8 shadow-inner">
+                        <h2 class="text-xl font-bold text-rose-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-vial-circle-check text-rose-600"></i> เตรียมสารน้ำผสม (C1V1 Math)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+                            <div class="md:col-span-2"><label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">ปริมาตรเป้าหมาย (ml)</label><input type="number" id="v2" value="500" class="w-full p-3 border outline-none font-bold rounded-xl"></div>
+                            <div><label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">% ที่ต้องการ (C2)</label><input type="number" id="c2" value="10" class="w-full p-3 border outline-none font-bold rounded-xl"></div>
+                            <div><label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">% ยาเติม (Additive C1)</label><input type="number" id="c1" value="50" class="w-full p-3 border outline-none font-bold rounded-xl"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-sm mb-4">
+                            <label class="block text-xs text-gray-400 font-bold uppercase mb-2">น้ำเกลือตั้งต้น (Base Fluid %)</label>
+                            <select id="cb" class="w-full outline-none font-bold"><option value="5">Base 5% (D5W, 5%D/N/2)</option><option value="0">Base 0% (NSS, SWI)</option></select>
+                        </div>
+                        <button id="calc-mix-btn" class="w-full bg-rose-600 text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-rose-700 active:scale-95 transition-all">สรุปวิธีทำ (C1V1 = C2V2)</button>
+                        <div id="mix-output-display" class="mt-6"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="text-center mt-12 mb-8 text-gray-400 text-[10px] uppercase tracking-[0.3em] font-bold">&copy; 2026 medADMIN | IPD3 KHON SAN HOSPITAL</footer>
+    </div>
+
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-white shadow-2xl border-t flex justify-around p-3 pb-safe z-50">
+        <button data-nav="home" class="nav-item text-blue-600 flex flex-col items-center gap-1 active:scale-90 transition-all"><i class="fa-solid fa-house text-xl"></i><span class="text-[9px] font-black">HOME</span></button>
+        <button data-nav="guide" class="nav-item text-gray-400 flex flex-col items-center gap-1 active:scale-90 transition-all"><i class="fa-solid fa-book-medical text-xl"></i><span class="text-[9px] font-black">GUIDE</span></button>
+        <button data-nav="calculator" class="nav-item text-gray-400 flex flex-col items-center gap-1 active:scale-90 transition-all"><i class="fa-solid fa-calculator text-xl"></i><span class="text-[9px] font-black">CALC</span></button>
+        <button data-nav="ksmed" class="nav-item text-gray-400 flex flex-col items-center gap-1 active:scale-90 transition-all"><i class="fa-solid fa-child-reaching text-xl"></i><span class="text-[9px] font-black">KSMED</span></button>
+    </nav>
+
+    <script>
+        // --- ฐานข้อมูลยาออฟไลน์สมบูรณ์แบบ (Offline Database) ---
+        const INJECT_DB = [
+            { name: "Ceftriaxone", group: "Antibiotic", ind: "Septicemia, Pneumonia, Meningitis", prep: "IV: 1g + SWI 10ml\nIM: 1g + 1% Lidocaine 3.5ml", admin: "IV push 3-5 นาที หรือ IV drip 30 นาที", mon: "ระวัง Anaphylaxis, ห้ามผสม Calcium (LRS)" },
+            { name: "Cefotaxime", group: "Antibiotic", ind: "Severe infection, Meningitis", prep: "1g + SWI 10ml", admin: "IV push 3-5 นาที หรือ IV drip 30 นาที", mon: "ระวังเรื่องการแพ้ยาข้ามกลุ่ม Penicillin" },
+            { name: "Meropenem", group: "Antibiotic", ind: "ติดเชื้อดื้อยา, CNS infection", prep: "1g + SWI 20ml (เขย่าจนใส)", admin: "IV push 5 นาที หรือ IV drip 15-30 นาที", mon: "ระวัง Seizure, Renal monitoring" },
+            { name: "Amikacin", group: "Aminoglycoside", ind: "Gram-negative infection", prep: "Vial 500mg/2ml (ดึงตาม dose)", admin: "IV drip ใน NSS/D5W 100ml 30-60 นาที", mon: "BUN/Cr, Ototoxicity" },
+            { name: "Dopamine", group: "Inotrope", ind: "Shock, Hypotension", prep: "250mg/10ml + D5W/NSS 250ml", admin: "IV drip via infusion pump (mcg/kg/min)", mon: "Monitor BP q 15 min, ระวัง Extravasation" },
+            { name: "Furosemide (Lasix)", group: "Diuretic", ind: "Heart failure, Edema", prep: "20mg/2ml (No dilution)", admin: "IV push slow (1-2 นาทีต่อ 20mg)", mon: "Monitor K+, BP, I/O" },
+            { name: "Adrenaline", group: "Emergency", ind: "Anaphylaxis, Arrest", prep: "1:1000", admin: "Arrest: 1mg IV push / Anaphylaxis: 0.3-0.5mg IM", mon: "EKG, BP Monitor" }
+        ];
+
+        const KIDS_ORAL = [
+            { name: 'Paracetamol', ind: 'ลดไข้', dose: 12.5, cMg: 120, cMl: 5, time: 'q4-6h prn' },
+            { name: 'Ibuprofen', ind: 'ลดไข้สูง', dose: 7.5, cMg: 100, cMl: 5, time: 'q6-8h pc' },
+            { name: 'CPM', ind: 'ลดน้ำมูก', dose: 0.1, cMg: 2, cMl: 5, time: 'tid-qid' },
+            { name: 'Bromhexine', ind: 'ละลายเสมหะ', dose: 0.25, cMg: 4, cMl: 5, time: 'tid pc' },
+            { name: 'Cetirizine', ind: 'แก้แพ้', dose: 0.25, cMg: 5, cMl: 5, time: 'od hs' },
+            { name: 'Amoxicillin', ind: 'ฆ่าเชื้อ', dose: 35, cMg: 125, cMl: 5, time: 'bid-tid' },
+            { name: 'Dicloxacillin', ind: 'ฆ่าเชื้อผิวหนัง', dose: 18.75, cMg: 62.5, cMl: 5, time: 'qid ac' }
+        ];
+
+        const KIDS_IV = [
+            { name: 'Ampicillin', dose: 150, cMg: 100, cMl: 1, time: 'q6h' },
+            { name: 'Cefotaxime', dose: 115, cMg: 100, cMl: 1, time: 'q6-8h' },
+            { name: 'Gentamicin', dose: 6, cMg: 40, cMl: 1, time: 'q8h/od' },
+            { name: 'Cefazolin', dose: 62.5, cMg: 100, cMl: 1, time: 'q8h' }
+        ];
+
+        const EXTRA_KIDS = [
+            { name: "Oseltamivir (Tamiflu)", dose: 2, cMg: 12, cMl: 1, time: "bid x 5d", ind: "Flu Treatment" },
+            { name: "Amikacin (Pedi)", dose: 15, cMg: 250, cMl: 1, time: "od drip", ind: "Gram-neg infection" }
+        ];
+
+        // --- Core Application Logic ---
+        function showTab(id) {
+            document.querySelectorAll('.main-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id + '-section')?.classList.add('active');
+            
+            // UI Update Bottom Nav
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                const active = btn.dataset.nav === id;
+                btn.classList.toggle('text-blue-600', active);
+                btn.classList.toggle('text-gray-400', !active);
+            });
+            window.scrollTo({top:0, behavior:'smooth'});
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Bind Nav Events
+            document.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => showTab(b.dataset.nav));
+            document.getElementById('logo-btn').onclick = () => showTab('home');
+
+            // 1. Injection Search Logic (Offline)
+            document.getElementById('guide-search-btn').onclick = () => {
+                const val = document.getElementById('guide-input').value.trim().toLowerCase();
+                const item = INJECT_DB.find(d => d.name.toLowerCase().includes(val));
+                if(item) {
+                    document.getElementById('guide-result-container').innerHTML = `
+                        <div class="section-card p-6 border-l-[12px] border-blue-600 animate-fade-in shadow-xl mt-4">
+                            <h3 class="text-3xl font-black text-blue-900 mb-6 tracking-tight">${item.name} <span class="text-xs bg-blue-100 text-blue-600 px-3 py-1 rounded-full uppercase ml-2 font-bold">${item.group}</span></h3>
+                            <div class="grid gap-4 text-sm">
+                                <div class="bg-gray-50 p-4 rounded-xl text-gray-700"><b>ข้อบ่งใช้:</b> ${item.ind}</div>
+                                <div class="bg-blue-50 p-4 rounded-xl text-blue-900 font-bold"><b>วิธีเตรียม:</b><br>${item.prep}</div>
+                                <div class="bg-blue-50 p-4 rounded-xl text-blue-900 font-bold"><b>วิธีฉีด:</b><br>${item.admin}</div>
+                                <div class="bg-red-50 p-4 rounded-xl border border-red-100 text-red-700 font-black"><b>เฝ้าระวัง:</b><br>${item.mon}</div>
+                            </div>
+                        </div>`;
+                } else { alert("ไม่พบยาในระบบครับ"); }
+            };
+
+            // 2. mg -> ml Calculator
+            document.getElementById('calculate-btn').onclick = () => {
+                const d = parseFloat(document.getElementById('desired-dose').value);
+                const a = parseFloat(document.getElementById('available-dose').value);
+                const v = parseFloat(document.getElementById('available-volume').value);
+                if(d && a && v) {
+                    document.getElementById('calculation-result').innerHTML = `
+                        <div class="mt-4 p-8 bg-blue-900 text-white rounded-[2.5rem] shadow-2xl animate-fade-in">
+                            <p class="text-xs font-bold opacity-60 uppercase mb-2 tracking-widest">ปริมาณยาที่ต้องดูดขึ้นมา</p>
+                            <p class="text-7xl font-black">${((d/a)*v).toFixed(2)} <span class="text-2xl">ml</span></p>
+                        </div>`;
+                }
+            };
+
+            // 3. KSMED Full Logic (Show-all-drugs)
+            let weight = 0;
+            const weightInput = document.getElementById('main-weight-input');
+
+            function updateAllKSMED() {
+                weight = parseFloat(weightInput.value) || 0;
+                
+                // Summary Top
+                const summary = document.getElementById('summary-output');
+                if(weight > 0) {
+                    summary.innerHTML = KIDS_ORAL.slice(0,4).map(d => `
+                        <div class="bg-white border p-3 rounded-xl shadow-sm text-center">
+                            <p class="text-[9px] font-black text-gray-400 uppercase truncate">${d.name}</p>
+                            <p class="text-xl font-black text-indigo-600">${(weight * d.dose / d.cMg * d.cMl).toFixed(1)} <span class="text-[10px]">ml</span></p>
+                        </div>`).join('');
+                } else {
+                    summary.innerHTML = '<div class="col-span-full text-center py-4 text-gray-400 border border-dashed rounded-xl italic">ระบุน้ำหนักเด็กเพื่อดูสรุป</div>';
+                }
+
+                // Oral Cards (Always visible)
+                document.getElementById('oral-drug-cards').innerHTML = KIDS_ORAL.map(d => {
+                    const ml = weight ? (weight * d.dose / d.cMg * d.cMl).toFixed(1) : '-';
+                    const mg = weight ? (weight * d.dose).toFixed(1) : '-';
+                    return `
+                        <div class="bg-white p-5 rounded-3xl border shadow-sm flex justify-between items-center group">
+                            <div><h4 class="font-black text-gray-800 text-lg">${d.name}</h4><p class="text-[10px] text-indigo-500 font-bold"><i class="fa-solid fa-clock mr-1"></i>${d.time}</p></div>
+                            <div class="text-right bg-indigo-50 p-4 rounded-2xl min-w-[100px]">
+                                <p class="text-[9px] font-black text-indigo-400 uppercase mb-1">VOLUME</p>
+                                <p class="text-3xl font-black text-indigo-600">${ml} <span class="text-xs">ml</span></p>
+                                <p class="text-[9px] font-bold text-gray-400">${mg} mg</p>
+                            </div>
+                        </div>`;
+                }).join('');
+
+                // IV Cards (Always visible)
+                document.getElementById('iv-drug-cards').innerHTML = KIDS_IV.map(d => {
+                    const ml = weight ? (weight * d.dose / d.cMg * d.cMl).toFixed(1) : '-';
+                    const mg = weight ? (weight * d.dose).toFixed(1) : '-';
+                    return `
+                        <div class="bg-white p-5 rounded-3xl border border-l-8 border-l-cyan-500 shadow-sm flex justify-between items-center">
+                            <div><h4 class="font-black text-gray-800">${d.name}</h4><p class="text-[10px] text-cyan-600 font-black tracking-widest uppercase">${d.time}</p></div>
+                            <div class="text-right"><p class="text-2xl font-black text-cyan-700">${ml} <span class="text-xs">ml</span></p><p class="text-[9px] font-bold text-gray-400">${mg} mg/day</p></div>
+                        </div>`;
+                }).join('');
+            }
+            weightInput.oninput = updateAllKSMED;
+            document.getElementById('clear-all-btn').onclick = () => { weightInput.value = ''; updateAllKSMED(); };
+
+            // Extra Kids Drug Search
+            document.getElementById('ksmed-search-btn').onclick = () => {
+                const q = document.getElementById('ksmed-search-input').value.trim().toLowerCase();
+                const item = EXTRA_KIDS.find(d => d.name.toLowerCase().includes(q));
+                if(item && weight > 0) {
+                    const mg = (weight * item.dose).toFixed(1);
+                    const ml = (mg / item.cMg * item.cMl).toFixed(1);
+                    document.getElementById('ksmed-result-container').innerHTML = `
+                        <div class="p-8 bg-indigo-900 text-white rounded-[2.5rem] shadow-2xl animate-fade-in mt-4">
+                            <p class="text-xs font-bold opacity-40 uppercase tracking-widest mb-1">${item.name} (${item.ind})</p>
+                            <div class="flex justify-between items-end mb-6">
+                                <span class="text-7xl font-black">${ml} <span class="text-2xl font-normal">ml</span></span>
+                                <span class="text-indigo-300 font-bold mb-2">${mg} mg</span>
+                            </div>
+                            <p class="text-[10px] opacity-90 border-t border-indigo-700 pt-5 font-bold italic">Schedule: ${item.time}</p>
+                        </div>`;
+                } else { alert("ระบุน้ำหนักเด็กและเลือกชื่อยาด้วยครับ"); }
+            };
+
+            // 4. Fluid Mixing (C1V1 Math)
+            document.getElementById('calc-mix-btn').onclick = () => {
+                const vt = parseFloat(document.getElementById('v2').value);
+                const ct = parseFloat(document.getElementById('c2').value);
+                const ca = parseFloat(document.getElementById('c1').value);
+                const cb = parseFloat(document.getElementById('cb').value);
+                if(vt && ct && ca) {
+                    const x = (vt * (ct - cb)) / (ca - cb);
+                    document.getElementById('mix-output-display').innerHTML = `
+                        <div class="bg-white p-6 rounded-[2rem] shadow-xl border-l-[12px] border-rose-500 animate-fade-in">
+                            <p class="text-xs font-black text-rose-400 uppercase tracking-widest mb-4">วิธีเตรียมสารน้ำเป้าหมาย ${vt}ml (${ct}%)</p>
+                            <div class="space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-2xl flex justify-between items-center"><span class="font-bold text-gray-700">1. ดูดน้ำเดิมทิ้ง (Base ${cb}%)</span><span class="text-2xl font-black text-rose-600">${x.toFixed(1)} ml</span></div>
+                                <div class="bg-rose-50 p-4 rounded-2xl flex justify-between items-center"><span class="font-bold text-rose-900">2. เติมยาเข้มข้น (Additive ${ca}%)</span><span class="text-2xl font-black text-rose-600">${x.toFixed(1)} ml</span></div>
+                            </div>
+                        </div>`;
+                }
+            };
+
+            // 5. Med Times Logic
+            document.getElementById('calculate-times-btn').onclick = () => {
+                const days = parseInt(document.getElementById('duration-days').value);
+                const sched = document.getElementById('dose-schedule').value;
+                const startStr = document.getElementById('start-datetime').value;
+                if(!startStr) return;
+                let start = new Date(startStr);
+                let hours = (sched === 'q24h') ? [start.getHours()] : sched.split(',').map(Number);
+                let html = '';
+                for(let i=0; i<days; i++){
+                    let d = new Date(start); d.setDate(start.getDate()+i);
+                    html += `<div class="bg-gray-50 p-5 rounded-2xl border-l-8 border-purple-500 shadow-sm">
+                        <p class="text-[10px] font-black text-gray-400 uppercase mb-3">${d.toLocaleDateString('th-TH', {weekday:'long', day:'numeric', month:'long'})}</p>
+                        <div class="flex flex-wrap gap-2">${hours.map(h => `<span class="bg-white px-5 py-3 rounded-2xl border border-purple-100 text-purple-700 font-black shadow-sm">${h}:00</span>`).join('')}</div>
+                    </div>`;
+                }
+                document.getElementById('times-result').innerHTML = html;
+            };
+
+            // Initialize App
+            updateAllKSMED();
+            showTab('home');
+        });
+    </script>
+</body>
+</html>
